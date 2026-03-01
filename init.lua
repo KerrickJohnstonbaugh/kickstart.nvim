@@ -968,27 +968,5 @@ require('lazy').setup({
   },
 })
 
-require('oil').setup {
-  lsp_file_methods = {
-    -- Enable or disable LSP file operations
-    enabled = true,
-    -- Time to wait for LSP file operations to complete before skipping
-    timeout_ms = 1000,
-    -- Set to true to autosave buffers that are updated with LSP willRenameFiles
-    -- Set to "unmodified" to only save unmodified buffers
-    autosave_changes = 'unmodified',
-  },
-}
-
--- vim.lsp.config('pyright', {
---   capabilities = (function()
---     local pyright_capabilities = vim.lsp.protocol.make_client_capabilities()
---     pyright_capabilities.textDocument.publishDiagnostics.tagSupport.valueSet = { 2 }
---     pyright_capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = true -- https://www.reddit.com/r/neovim/comments/1ao6c5a/how_to_make_the_lsp_aware_of_changes_made_to/
---     return pyright_capabilities
---   end)(),
---   -- root_markers = { '.git' },
--- })
-
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
