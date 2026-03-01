@@ -102,7 +102,7 @@ vim.g.have_nerd_font = false
 vim.o.number = true
 -- You can also add relative line numbers, to help with jumping.
 --  Experiment for yourself to see if you like it!
--- vim.o.relativenumber = true
+vim.o.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
@@ -200,6 +200,10 @@ vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left wind
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+
+-- ZenMode
+vim.keymap.set('n', '<M-z>', ':ZenMode<CR>', { desc = 'Enable ZenMode' })
+
 -- quickfix naviation
 vim.keymap.set('n', '<M-j>', '<cmd>cnext<CR>', { desc = 'Next in quickfix list' })
 vim.keymap.set('n', '<M-k>', '<cmd>cprev<CR>', { desc = 'Prev in quickfix list' })
@@ -207,10 +211,12 @@ vim.keymap.set('n', '<M-k>', '<cmd>cprev<CR>', { desc = 'Prev in quickfix list' 
 vim.keymap.set('i', 'jk', '<ESC>')
 vim.keymap.set('i', 'kj', '<ESC>')
 
--- auto close parentheses
+-- auto close
 vim.keymap.set('i', '(', '()<Left>')
 vim.keymap.set('i', '[', '[]<Left>')
 vim.keymap.set('i', '{', '{}<Left>')
+vim.keymap.set('i', '\"', '\"\"<Left>')
+vim.keymap.set('i', '\'', '\'\'<Left>')
 
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
 -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
@@ -684,7 +690,7 @@ require('lazy').setup(
           -- clangd = {},
           -- gopls = {},
           -- pyright = {},
-          -- rust_analyzer = {},
+          rust_analyzer = {},
           -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
           --
           -- Some languages (like typescript) have entire language plugins that can be useful:
@@ -695,6 +701,8 @@ require('lazy').setup(
           --
 
           yamlls = {},
+          fortls = {},
+          -- ty = {},
           pyright = {
             -- workarkound to avoid duplicating hints for unused variables
             -- spent way too much time, but found solution here: https://www.reddit.com/r/neovim/comments/11k5but/how_to_disable_pyright_diagnostics/
@@ -739,6 +747,7 @@ require('lazy').setup(
               },
             },
           },
+          matlab_ls = {},
         }
 
         -- Ensure the servers and tools above are installed
@@ -828,6 +837,7 @@ require('lazy').setup(
             return 'make install_jsregexp'
           end)(),
           dependencies = {
+            "erooke/blink-cmp-latex",
             -- `friendly-snippets` contains a variety of premade snippets.
             --    See the README about individual language/framework/plugin snippets:
             --    https://github.com/rafamadriz/friendly-snippets
@@ -886,12 +896,20 @@ require('lazy').setup(
         },
 
         sources = {
-          default = { 'lsp', 'path', 'snippets', 'lazydev' },
+          -- default = { 'lsp', 'path', 'snippets', 'lazydev', 'blink-cmp-latex' },
+          default = { 'lsp', 'path', 'snippets', 'lazydev', 'latex' },
           providers = {
             lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
+            latex = { -- λ let's go! ∫ᵩ
+                name = "Latex",
+                module = "blink-cmp-latex",
+                opts = {
+                  -- set to true to insert the latex command instead of the symbol
+                  insert_command = false
+                },
+            },
           },
         },
-
         snippets = { preset = 'luasnip' },
 
         -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
@@ -901,13 +919,23 @@ require('lazy').setup(
         -- the rust implementation via `'prefer_rust_with_warning'`
         --
         -- See :h blink-cmp-config-fuzzy for more information
-        fuzzy = { implementation = 'lua' },
+        fuzzy = { implementation = 'prefer_rust_with_warning' },
 
         -- Shows a signature help window while you type arguments for a function
         signature = { enabled = true },
       },
     },
-
+    {
+      "shortcuts/no-neck-pain.nvim",
+    },
+    {
+      "folke/zen-mode.nvim",
+      opts = {
+        -- your configuration comes here
+        -- or leave it empty to use the default settings
+        -- refer to the configuration section below
+      }
+    },
     { -- You can easily change to a different colorscheme.
       -- Change the name of the colorscheme plugin below, and then
       -- change the command in the config to whatever the name of that colorscheme is.
