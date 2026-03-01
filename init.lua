@@ -1017,5 +1017,15 @@ require('oil').setup {
   },
 }
 
+-- vim.lsp.config('pyright', {
+--   capabilities = (function()
+--     local pyright_capabilities = vim.lsp.protocol.make_client_capabilities()
+--     pyright_capabilities.textDocument.publishDiagnostics.tagSupport.valueSet = { 2 }
+--     pyright_capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = true -- https://www.reddit.com/r/neovim/comments/1ao6c5a/how_to_make_the_lsp_aware_of_changes_made_to/
+--     return pyright_capabilities
+--   end)(),
+--   -- root_markers = { '.git' },
+-- })
+
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
