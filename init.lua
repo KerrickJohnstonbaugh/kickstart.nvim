@@ -568,53 +568,19 @@ require('lazy').setup({
       -- Enable the following language servers
       --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
       --  See `:help lsp-config` for information about keys and how to configure
+      local custom_servers = require 'custom.lsp'
       ---@type table<string, vim.lsp.Config>
       local servers = {
         -- clangd = {},
         -- gopls = {},
         -- pyright = {},
-        rust_analyzer = {},
+        -- rust_analyzer = {},
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
         --    https://github.com/pmizio/typescript-tools.nvim
         --
         -- But for many setups, the LSP (`ts_ls`) will work just fine
         -- ts_ls = {},
-        yamlls = {},
-        fortls = {},
-        matlab_ls = {},
-        -- ty = {},
-        pyright = {
-          -- workarkound to avoid duplicating hints for unused variables
-          -- spent way too much time, but found solution here: https://www.reddit.com/r/neovim/comments/11k5but/how_to_disable_pyright_diagnostics/
-          capabilities = (function()
-            local pyright_capabilities = vim.lsp.protocol.make_client_capabilities()
-            pyright_capabilities.textDocument.publishDiagnostics.tagSupport.valueSet = { 2 }
-            pyright_capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = true -- https://www.reddit.com/r/neovim/comments/1ao6c5a/how_to_make_the_lsp_aware_of_changes_made_to/
-            return pyright_capabilities
-          end)(),
-          settings = {
-            pyright = {
-              -- Using Ruff's import organizer
-              disableOrganizeImports = true,
-            },
-            python = {
-              analysis = {
-                -- Ignore all files for analysis to exclusively use Ruff for linting
-                ignore = { '*' },
-                diagnosticSeverityOverrides = {
-                  reportUnusedVariable = 'warning', -- or anything
-                },
-              },
-            },
-          },
-        },
-        ruff = {
-          settings = {
-            -- Ruff language server settings go here
-          },
-        },
-
         stylua = {}, -- Used to format Lua code
 
         -- Special Lua Config, as recommended by neovim help docs
@@ -646,6 +612,9 @@ require('lazy').setup({
           },
         },
       }
+
+      -- 'force' means if there is a conflict, your custom settings win.
+      servers = vim.tbl_deep_extend('force', servers, custom_servers)
 
       -- Ensure the servers and tools above are installed
       --
