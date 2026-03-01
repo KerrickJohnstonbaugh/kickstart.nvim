@@ -795,6 +795,7 @@ require('lazy').setup({
           return 'make install_jsregexp'
         end)(),
         dependencies = {
+          'erooke/blink-cmp-latex',
           -- `friendly-snippets` contains a variety of premade snippets.
           --    See the README about individual language/framework/plugin snippets:
           --    https://github.com/rafamadriz/friendly-snippets
@@ -852,7 +853,17 @@ require('lazy').setup({
       },
 
       sources = {
-        default = { 'lsp', 'path', 'snippets' },
+        default = { 'lsp', 'path', 'snippets', 'latex' },
+        providers = {
+          latex = { -- λ let's go! ∫ᵩ
+            name = 'Latex',
+            module = 'blink-cmp-latex',
+            opts = {
+              -- set to true to insert the latex command instead of the symbol
+              insert_command = false,
+            },
+          },
+        },
       },
 
       snippets = { preset = 'luasnip' },
