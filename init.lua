@@ -149,7 +149,8 @@ vim.o.splitbelow = true
 --   and `:help lua-guide-options`
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
-
+-- use vertical diff by default
+vim.opt.diffopt = 'internal,filler,closeoff,linematch:40,vertical'
 -- Preview substitutions live, as you type!
 vim.o.inccommand = 'split'
 
