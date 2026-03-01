@@ -40,5 +40,5 @@ return {
   matlab_ls = {},
   yamlls = {},
   rust_analyzer = {},
-  ty = {},
+  -- ty = {},
 }
